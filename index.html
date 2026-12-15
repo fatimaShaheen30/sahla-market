@@ -271,6 +271,13 @@
   .offers__dot.is-on{background:var(--gold);border-color:var(--gold);transform:scale(1.15)}
   .offers__toggle{font:inherit;font-size:.72rem;letter-spacing:.04em;color:#F3EEE2;background:transparent;border:1px solid rgba(243,238,226,.45);border-radius:999px;padding:.24rem .6rem;cursor:pointer}
   .offers__toggle:hover{border-color:#F3EEE2}
+  .offers__link{color:#F3EEE2;font-size:.78rem;text-decoration:none;border-bottom:1px solid rgba(243,238,226,.45);white-space:nowrap}
+  .offers__link:hover{border-bottom-color:#F3EEE2}
+  @media (max-width:640px){
+    .offers__inner{gap:.3rem 1rem;padding-block:.5rem}
+    .offers__list{flex:1 1 100%}
+    .offers__ctl{width:100%;justify-content:space-between}
+  }
   [dir="rtl"] .offer__tag{letter-spacing:0;text-transform:none;font-size:.68rem}
   @media (prefers-reduced-motion: reduce){
     .offer{transition:none;transform:none}
@@ -401,6 +408,7 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
         </li>
       </ul>
       <div class="offers__ctl">
+        <a class="offers__link" id="offers-link" href="#shop">Shop the shelves</a>
         <div class="offers__dots" id="offers-dots" role="tablist" aria-label="Offers"></div>
         <button class="offers__toggle" id="offers-toggle" type="button" aria-pressed="false">Pause offers</button>
       </div>
@@ -895,6 +903,13 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
     var toggle=document.getElementById('offers-toggle');
     var sec=document.getElementById('offers');
     if(!slides.length||!dotsWrap||!toggle||!sec) return;
+    var linkEl=document.getElementById('offers-link');
+    var linkLabels=slides.map(function(s){
+      var a=s.querySelector('.offer__link');
+      var t=a?a.textContent:'';
+      if(a&&a.parentNode){a.parentNode.removeChild(a);}
+      return t;
+    });
     var labelPause='Pause offers', labelPlay='Play offers';
     var i=0, timer=null, stopped=false;
     var reduce=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
@@ -909,6 +924,7 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
       i=n;
       slides.forEach(function(s,k){ s.classList.toggle('is-on',k===n); s.setAttribute('aria-hidden',k===n?'false':'true'); });
       dots.forEach(function(d,k){ d.classList.toggle('is-on',k===n); d.setAttribute('aria-selected',k===n?'true':'false'); });
+      if(linkEl&&linkLabels[n]){linkEl.textContent=linkLabels[n];}
     }
     function tick(){ show((i+1)%slides.length); }
     function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } }
