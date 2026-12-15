@@ -264,6 +264,42 @@
 .langlink:hover{border-color:var(--green)}
 .top__row{grid-template-columns:auto minmax(0,1fr) auto auto}
 @media (max-width:680px){.top__row{grid-template-columns:minmax(0,1fr) auto auto}.basket-btn{grid-column:3}}
+  /* offers banner */
+  .offers{background:var(--green);color:#F3EEE2;border-bottom:1px solid var(--green-2)}
+  .offers__inner{display:flex;align-items:center;gap:.9rem 1.2rem;justify-content:space-between;flex-wrap:wrap;padding-block:.65rem}
+  .offers__list{display:grid;flex:1 1 20rem;min-width:0;margin:0;padding:0;list-style:none}
+  .offer{grid-area:1/1;display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .4s ease,transform .4s ease,visibility .4s}
+  .offer.is-on{opacity:1;visibility:visible;transform:none}
+  .offer__tag{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(198,161,91,.55);border-radius:999px;padding:.18rem .5rem;white-space:nowrap}
+  .offer__line{margin:0;font-size:.9rem}
+  .offer__line b{font-weight:600}
+  .offer__link{color:#F3EEE2;font-size:.78rem;text-decoration:none;border-bottom:1px solid rgba(243,238,226,.45);white-space:nowrap}
+  .offer__link:hover{border-bottom-color:#F3EEE2}
+  .offers__ctl{display:flex;align-items:center;gap:.6rem;flex:0 0 auto}
+  .offers__dots{display:flex;align-items:center;gap:.4rem}
+  .offers__dot{width:.5rem;height:.5rem;padding:0;border-radius:50%;border:1px solid rgba(243,238,226,.6);background:transparent;cursor:pointer;transition:background .25s ease,transform .25s ease}
+  .offers__dot.is-on{background:var(--gold);border-color:var(--gold);transform:scale(1.15)}
+  .offers__toggle{font:inherit;font-size:.72rem;letter-spacing:.04em;color:#F3EEE2;background:transparent;border:1px solid rgba(243,238,226,.45);border-radius:999px;padding:.24rem .6rem;cursor:pointer}
+  .offers__toggle:hover{border-color:#F3EEE2}
+  [dir="rtl"] .offer__tag{letter-spacing:0;text-transform:none;font-size:.68rem}
+  @media (prefers-reduced-motion: reduce){
+    .offer{transition:none;transform:none}
+    .offers__dot{transition:none}
+  }
+
+  /* motion: chips + drawer */
+  .chip{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+  .drawer{opacity:0;transition:opacity .2s ease}
+  .drawer.is-open{opacity:1}
+  .drawer__panel{transform:translateX(18px);transition:transform .24s cubic-bezier(.2,.7,.3,1)}
+  .drawer.is-open .drawer__panel{transform:none}
+  [dir="rtl"] .drawer__panel{transform:translateX(-18px)}
+  [dir="rtl"] .drawer.is-open .drawer__panel{transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .chip{transition:none}
+    .drawer,.drawer__panel{transition:none}
+    .drawer__panel,[dir="rtl"] .drawer__panel{transform:none}
+  }
 </style>
 <script>function saPlural(n){if(n<=2)return 'صنف';if(n>=3&&n<=10)return 'أصناف';return 'صنفاً';}</script>
 <style>
@@ -356,6 +392,31 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
 </header>
 
 <main>
+  <section class="offers" id="offers" aria-label="عروض هذا الأسبوع في زاد" aria-roledescription="carousel">
+    <div class="wrap offers__inner">
+      <ul class="offers__list" id="offers-list">
+        <li class="offer is-on">
+          <span class="offer__tag">التوصيل</span>
+          <p class="offer__line"><b>توصيل مجاني</b> للطلبات فوق 250 ج.م</p>
+          <a class="offer__link" href="#shop">تسوّق الرفوف</a>
+        </li>
+        <li class="offer" aria-hidden="true">
+          <span class="offer__tag">خضار وفاكهة</span>
+          <p class="offer__line"><b>صندوق خضار الموسم</b>، نحو 6 كجم &mdash; 150 ج.م</p>
+          <a class="offer__link" href="#shop">شوف الخضار</a>
+        </li>
+        <li class="offer" aria-hidden="true">
+          <span class="offer__tag">مؤونة</span>
+          <p class="offer__line"><b>أرز بسمتي</b> 1 كجم 78 ج.م &middot; <b>زيت زيتون</b> 750 مل 240 ج.م</p>
+          <a class="offer__link" href="#shop">شوف المؤونة</a>
+        </li>
+      </ul>
+      <div class="offers__ctl">
+        <div class="offers__dots" id="offers-dots" role="tablist" aria-label="العروض"></div>
+        <button class="offers__toggle" id="offers-toggle" type="button" aria-pressed="false">إيقاف العروض</button>
+      </div>
+    </div>
+  </section>
   <section class="wrap strip">
     <div>
       <h1>دكانة الحي، بقت على بابك.</h1>
@@ -518,6 +579,8 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
   var grid=document.getElementById('grid');
   var deptsEl=document.getElementById('depts');
   var countEl=document.getElementById('count');
+  var reduceMotion=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+  var closeTimer=null;
   var resultsEl=document.getElementById('results-count');
   var linesEl=document.getElementById('lines');
   var emptyEl=document.getElementById('basket-empty');
@@ -538,7 +601,7 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
     b.innerHTML='<b>'+d+'</b><small>'+n+'</small>';
     b.addEventListener('click',function(){
       dept=d;
-      [].forEach.call(deptsEl.children,function(c){c.setAttribute('aria-pressed',c===b?'true':'false');});
+      syncChips();
       render();
     });
     deptsEl.appendChild(b);
@@ -572,8 +635,22 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
     aislesEl.appendChild(li);
   });
 
+  deptsEl.addEventListener('focusin',function(e){
+    var c=e.target;
+    if(c&&c.parentNode===deptsEl&&c.scrollIntoView){requestAnimationFrame(function(){c.scrollIntoView({inline:'center',block:'nearest'});});}
+  });
+
   function syncChips(){
-    [].forEach.call(deptsEl.children,function(c,i){c.setAttribute('aria-pressed',DEPTS[i]===dept?'true':'false');});
+    var active=null;
+    [].forEach.call(deptsEl.children,function(c,i){
+      var on=DEPTS[i]===dept;
+      c.setAttribute('aria-pressed',on?'true':'false');
+      if(on)active=c;
+    });
+    if(active&&active.scrollIntoView){
+      var reveal=function(){active.scrollIntoView({inline:'center',block:'nearest'});};
+      if(window.requestAnimationFrame){requestAnimationFrame(function(){requestAnimationFrame(reveal);});}else{reveal();}
+    }
   }
 
   function qtyOf(id){return basket[id]||0;}
@@ -790,21 +867,29 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
   /* drawer */
   var panel=document.getElementById('basket-panel'), home=panel.parentNode;
   function openDrawer(){
+    if(closeTimer){clearTimeout(closeTimer);closeTimer=null;}
     drawer.hidden=false;
+    void drawer.offsetWidth;
+    drawer.classList.add('is-open');
     panel.classList.add('in-drawer');
     drawerBody.appendChild(panel);
     document.body.style.overflow='hidden';
     document.getElementById('drawer-close').focus();
   }
   function closeDrawer(){
-    drawer.hidden=true;
-    panel.classList.remove('in-drawer');
-    home.appendChild(panel);
+    drawer.classList.remove('is-open');
     document.body.style.overflow='';
+    var finish=function(){
+      closeTimer=null;
+      drawer.hidden=true;
+      panel.classList.remove('in-drawer');
+      home.appendChild(panel);
+    };
+    if(reduceMotion&&reduceMotion.matches){finish();}else{closeTimer=setTimeout(finish,240);}
   }
   document.getElementById('open-basket').addEventListener('click',function(){
     if(window.matchMedia('(max-width:900px)').matches){openDrawer();}
-    else{document.getElementById('basket-panel').scrollIntoView({block:'center'});}
+    else{document.getElementById('basket-panel').scrollIntoView({block:'center',behavior:(reduceMotion&&reduceMotion.matches)?'auto':'smooth'});}
   });
   document.getElementById('mbar-open').addEventListener('click',openDrawer);
   document.getElementById('drawer-close').addEventListener('click',closeDrawer);
@@ -812,6 +897,47 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!drawer.hidden)closeDrawer();});
 
   render(); renderBasket();
+  /* offers banner */
+  (function(){
+    var list=document.getElementById('offers-list');
+    if(!list) return;
+    var slides=[].slice.call(list.querySelectorAll('.offer'));
+    var dotsWrap=document.getElementById('offers-dots');
+    var toggle=document.getElementById('offers-toggle');
+    var sec=document.getElementById('offers');
+    if(!slides.length||!dotsWrap||!toggle||!sec) return;
+    var labelPause='إيقاف العروض', labelPlay='تشغيل العروض';
+    var i=0, timer=null, stopped=false;
+    var reduce=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+    var dots=slides.map(function(s,n){
+      var b=document.createElement('button');
+      b.type='button'; b.className='offers__dot'; b.setAttribute('role','tab');
+      b.setAttribute('aria-label',(n+1)+' / '+slides.length);
+      b.addEventListener('click',function(){ show(n); stopTimer(); });
+      dotsWrap.appendChild(b); return b;
+    });
+    function show(n){
+      i=n;
+      slides.forEach(function(s,k){ s.classList.toggle('is-on',k===n); s.setAttribute('aria-hidden',k===n?'false':'true'); });
+      dots.forEach(function(d,k){ d.classList.toggle('is-on',k===n); d.setAttribute('aria-selected',k===n?'true':'false'); });
+    }
+    function tick(){ show((i+1)%slides.length); }
+    function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } }
+    function startTimer(){ if(stopped||(reduce&&reduce.matches)) return; stopTimer(); timer=setInterval(tick,4000); }
+    function setStopped(v){
+      stopped=v; toggle.setAttribute('aria-pressed',v?'true':'false');
+      toggle.textContent=v?labelPlay:labelPause;
+      if(v){ stopTimer(); } else { startTimer(); }
+    }
+    toggle.addEventListener('click',function(){ setStopped(!stopped); });
+    sec.addEventListener('mouseenter',stopTimer);
+    sec.addEventListener('mouseleave',function(){ if(!stopped) startTimer(); });
+    sec.addEventListener('focusin',stopTimer);
+    sec.addEventListener('focusout',function(){ if(!stopped) startTimer(); });
+    if(reduce&&reduce.addEventListener){ reduce.addEventListener('change',function(){ if(reduce.matches){ stopTimer(); } else if(!stopped){ startTimer(); } }); }
+    show(0); startTimer();
+  })();
+
 })();
 </script>
 </body>
