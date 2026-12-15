@@ -204,6 +204,34 @@
   .meter__bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .25s ease}
   .meter__note{font-size:.72rem;color:var(--ink-3);margin:.35rem 0 0}
   .empty .add{margin-top:.7rem}
+  /* aisles + shelves */
+  .aisles{padding-block:.4rem 0}
+  .aisles__head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.6rem}
+  .aisles__head h2{font-size:1.02rem}
+  .aisles__row{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);gap:.7rem;overflow-x:auto;padding:0 0 .5rem;margin:0;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .aisle{scroll-snap-align:start}
+  .aisle button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:start;border-radius:14px;overflow:hidden;font:inherit;color:inherit}
+  .aisle__img{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:#e7e2d6}
+  .aisle__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+  .aisle button:hover .aisle__img img,.aisle button:focus-visible .aisle__img img{transform:scale(1.06)}
+  .aisle__label{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;padding:.45rem .15rem 0;font-size:.85rem;font-weight:600}
+  .aisle__label small{font-weight:500;color:var(--ink-3);font-size:.72rem}
+  .shelf{margin-top:1.4rem}
+  .shelf__head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.55rem}
+  .shelf__head h3{font-size:1rem}
+  .shelf__head a{font-size:.78rem;color:var(--green);text-decoration:none;border-bottom:1px solid transparent}
+  .shelf__head a:hover{border-bottom-color:currentColor}
+  .shelf__row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(168px,1fr);gap:.8rem;overflow-x:auto;padding-bottom:.6rem;scroll-snap-type:x proximity}
+  .shelf__row .card{scroll-snap-align:start}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%,100%{transform:scale(1)}45%{transform:scale(1.28)}}
+  .card,.aisle{animation:rise .34s ease both}
+  .count.pop{animation:pop .32s ease}
+  @media (prefers-reduced-motion:reduce){
+    .card,.aisle,.count.pop{animation:none!important}
+    .aisle__img img{transition:none}
+    html{scroll-behavior:auto}
+  }
   @media (max-width:900px){
     .drawer__panel{display:flex;flex-direction:column;max-height:92vh}
     #drawer-body{overflow:auto;min-height:0;display:flex;flex-direction:column}
@@ -275,6 +303,15 @@
     <figure>
       <img src="https://images.pexels.com/photos/31930012/pexels-photo-31930012.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="أقفاص خضار وفاكهة متراكمة على بسطة في السوق." width="1200" height="750" loading="eager" decoding="async">
     </figure>
+  </section>
+
+  <section class="aisles" aria-labelledby="aisles-title">
+    <div class="wrap">
+      <div class="aisles__head">
+        <h2 id="aisles-title">تصفّح الأقسام</h2>
+      </div>
+      <ul class="aisles__row" id="aisles"></ul>
+    </div>
   </section>
 
   <div class="wrap shop" id="shop">
@@ -450,12 +487,50 @@
     });
   }
 
+  /* aisle tiles */
+  var aislesEl=document.getElementById('aisles');
+  var AISLE_IMG={'Fruit & veg':'14564807','Dairy':'3136127','Bakery':'15721860','Pantry':'8108049','Drinks':'14692486','Household':'5217779'};
+  DEPTS.filter(function(d){return d!==ALLKEY;}).forEach(function(d){
+    var first=P.filter(function(p){return p.dept===d;})[0];
+    var n=P.filter(function(p){return p.dept===d;}).length;
+    var li=document.createElement('li'); li.className='aisle';
+    li.innerHTML='<button type="button" data-dept="'+d+'">'+
+      '<span class="aisle__img"><img src="'+img({img:AISLE_IMG[d]||first.img},400)+'" alt="" width="400" height="300" loading="lazy" decoding="async"></span>'+
+      '<span class="aisle__label">'+d+'<small>'+n+'</small></span></button>';
+    li.querySelector('button').addEventListener('click',function(){
+      dept=d; syncChips(); render();
+      var shop=document.getElementById('shop');
+      if(shop&&shop.scrollIntoView){shop.scrollIntoView({behavior:'smooth',block:'start'});}
+    });
+    aislesEl.appendChild(li);
+  });
+
+  function syncChips(){
+    [].forEach.call(deptsEl.children,function(c,i){c.setAttribute('aria-pressed',DEPTS[i]===dept?'true':'false');});
+  }
+
   function qtyOf(id){return basket[id]||0;}
 
   function render(){
     var list=visible();
     grid.innerHTML='';
     resultsEl.textContent=list.length+' صنف'+(dept===ALLKEY?'':' في '+dept)+(query.trim()?' عن “'+query.trim()+'”':'');
+    if(dept===ALLKEY&&!query.trim()){
+      grid.className='shelves';
+      var i=0;
+      DEPTS.filter(function(d){return d!==ALLKEY;}).forEach(function(d){
+        var items=list.filter(function(p){return p.dept===d;});
+        if(!items.length) return;
+        var sec=document.createElement('section'); sec.className='shelf';
+        sec.innerHTML='<div class="shelf__head"><h3>'+d+'</h3><a href="#shop" data-dept="'+d+'">'+items.length+' صنف · اعرض الكل</a></div><div class="shelf__row"></div>';
+        var row=sec.querySelector('.shelf__row');
+        items.forEach(function(p){ row.appendChild(card(p, i++)); });
+        sec.querySelector('.shelf__head a').addEventListener('click',function(ev){ev.preventDefault();dept=d;syncChips();render();});
+        grid.appendChild(sec);
+      });
+      return;
+    }
+    grid.className='grid';
     if(!list.length){
       var e=document.createElement('div'); e.className='empty';
       e.innerHTML='<b>لا يوجد شيء على هذا الرف.</b><span>جرّب كلمة أخرى، أو امسح البحث لترى كل شيء.</span><button class="add" type="button" id="clear-all">امسح البحث</button>';
@@ -467,10 +542,16 @@
       grid.appendChild(e);
       return;
     }
-    list.forEach(function(p){
+    list.forEach(function(p,i){
+      grid.appendChild(card(p,i));
+    });
+  }
+
+  function card(p,i){
       var q=qtyOf(p.id);
       var card=document.createElement('article');
       card.className='card';
+      card.style.animationDelay=Math.min(i||0,12)*22+'ms';
       card.innerHTML=
         '<figure><img src="'+img(p,600)+'" alt="'+p.alt+'" width="600" height="450" loading="lazy" decoding="async"></figure>'+
         '<div class="card__body">'+
@@ -483,8 +564,7 @@
           '</div>'+
         '</div>';
       card.querySelector('.ctl').appendChild(ctl(p,q));
-      grid.appendChild(card);
-    });
+      return card;
   }
 
   function ctl(p,q){
@@ -529,6 +609,7 @@
   function renderBasket(){
     var ids=Object.keys(basket);
     countEl.textContent=units();
+    if(units()>0){countEl.classList.remove('pop'); void countEl.offsetWidth; countEl.classList.add('pop');}
     document.getElementById('mbar-text').textContent=ids.length?(units()+' في السلة · '+money(subtotal())):'السلة فارغة';
     document.getElementById('basket-meta').textContent=ids.length?(units()+' صنف'):'فارغة';
     linesEl.innerHTML='';
