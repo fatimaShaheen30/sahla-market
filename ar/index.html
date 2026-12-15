@@ -208,10 +208,10 @@
   .aisles{padding-block:.4rem 0}
   .aisles__head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.6rem}
   .aisles__head h2{font-size:1.02rem}
-  .aisles__row{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);gap:.7rem;overflow-x:auto;padding:0 0 .5rem;margin:0;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .aisles__row{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);align-items:start;gap:.7rem;overflow-x:auto;padding:0 0 .5rem;margin:0;scroll-snap-type:x proximity;scrollbar-width:thin}
   .aisle{scroll-snap-align:start}
   .aisle button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:start;border-radius:14px;overflow:hidden;font:inherit;color:inherit}
-  .aisle__img{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:#e7e2d6}
+  .aisle__img{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:#e7e2d6}
   .aisle__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
   .aisle button:hover .aisle__img img,.aisle button:focus-visible .aisle__img img{transform:scale(1.06)}
   .aisle__label{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;padding:.45rem .15rem 0;font-size:.85rem;font-weight:600}
