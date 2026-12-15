@@ -92,6 +92,9 @@
   .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.6rem,1.2vw,1rem)}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
   .card figure{margin:0;aspect-ratio:4/3;background:var(--green-tint);overflow:hidden}
+  .card figure.card__fig--missing{display:grid;place-items:center;padding:.6rem;background:repeating-linear-gradient(135deg,var(--green-tint),var(--green-tint) 12px,#E1E5D9 12px,#E1E5D9 24px)}
+  .card figure.card__fig--missing::after{content:attr(data-dept);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);text-align:center}
+  [dir="rtl"] .card figure.card__fig--missing::after{letter-spacing:0;text-transform:none;font-size:.82rem}
   .card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
   .card:hover img{transform:scale(1.03)}
   .card__body{padding:.65rem .7rem .75rem;display:flex;flex-direction:column;gap:.15rem;flex:1}
@@ -208,7 +211,7 @@
   .aisles{padding-block:.4rem 0}
   .aisles__head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.6rem}
   .aisles__head h2{font-size:1.02rem}
-  .aisles__row{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(128px,1fr);align-items:start;gap:.7rem;overflow-x:auto;padding:0 0 .5rem;margin:0;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .aisles__row{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:150px;align-items:start;gap:.7rem;overflow-x:auto;padding:0 0 .5rem;margin:0;scroll-snap-type:x proximity;scrollbar-width:thin}
   .aisle{scroll-snap-align:start}
   .aisle button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:start;border-radius:14px;overflow:hidden;font:inherit;color:inherit}
   .aisle__img{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:#e7e2d6}
@@ -221,15 +224,15 @@
   .shelf__head h3{font-size:1rem}
   .shelf__head a{font-size:.78rem;color:var(--green);text-decoration:none;border-bottom:1px solid transparent}
   .shelf__head a:hover{border-bottom-color:currentColor}
-  .shelf__row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(168px,1fr);gap:.8rem;overflow-x:auto;padding-bottom:.6rem;scroll-snap-type:x proximity}
+  .shelf__row{display:grid;grid-auto-flow:column;grid-auto-columns:204px;gap:.8rem;overflow-x:auto;padding-bottom:.6rem;scroll-snap-type:x proximity}
   .shelf__row .card{scroll-snap-align:start}
   /* keep the shelves inside the phone viewport */
   .shop>*{min-width:0}
   .shelves,.shelf,.shelf__head,.shelf__row{min-width:0}
-  .shelf__row{grid-auto-columns:minmax(150px,1fr)}
+  .shelf__row{grid-auto-columns:204px}
   .shelf__row .card{min-width:0}
   .card figure,.card img{min-width:0;max-width:100%}
-  @media (max-width:900px){.shelf__row{grid-auto-columns:minmax(150px,44vw)}}
+  @media (max-width:900px){.shelf__row{grid-auto-columns:min(44vw,204px)}}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes pop{0%,100%{transform:scale(1)}45%{transform:scale(1.28)}}
   .card,.aisle{animation:rise .34s ease both}
@@ -617,7 +620,7 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
       card.className='card';
       card.style.animationDelay=Math.min(i||0,12)*22+'ms';
       card.innerHTML=
-        '<figure><img src="'+img(p,600)+'" alt="'+p.alt+'" width="600" height="450" loading="lazy" decoding="async"></figure>'+
+        '<figure data-dept="'+p.dept+'"><img onerror="this.parentNode.classList.add(&quot;card__fig--missing&quot;);this.remove()" src="'+img(p,600)+'" alt="'+p.alt+'" width="600" height="450" loading="lazy" decoding="async"></figure>'+
         '<div class="card__body">'+
           '<span class="card__dept">'+p.dept+'</span>'+
           '<h3 class="card__name">'+p.name+'</h3>'+
