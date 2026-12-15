@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sahla Market — groceries delivered across Cairo</title>
-<meta name="description" content="Sahla Market is a neighbourhood grocer in Cairo: fruit and veg, dairy, bread, pantry staples and household goods, packed by hand and delivered in two-hour slots.">
-<meta name="theme-color" content="#1c5d3f">
-<meta property="og:title" content="Sahla Market — groceries delivered across Cairo">
+<title>Zaad — provisions delivered across Cairo</title>
+<meta name="description" content="Zaad is a provisions house in Cairo: fruit and veg, dairy, bread, pantry staples and household goods, chosen with care and delivered in two-hour slots.">
+<meta name="theme-color" content="#0E2A21">
+<meta property="og:title" content="Zaad — provisions delivered across Cairo">
 <meta property="og:description" content="Fruit and veg, dairy, bread and pantry staples, delivered across Cairo in two-hour slots.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c5d3f'/%3E%3Cpath d='M8 13h16l-1.6 10.2a2 2 0 0 1-2 1.8H11.6a2 2 0 0 1-2-1.8L8 13z' fill='none' stroke='%23f7f4ec' stroke-width='1.7'/%3E%3Cpath d='M12.4 13a3.6 3.6 0 0 1 7.2 0' fill='none' stroke='%23e8b23a' stroke-width='1.7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#fbfaf6;
@@ -252,19 +252,75 @@
 .top__row{grid-template-columns:auto minmax(0,1fr) auto auto}
 @media (max-width:680px){.top__row{grid-template-columns:minmax(0,1fr) auto auto}.basket-btn{grid-column:3}}
 </style>
+<style>
+:root{
+  --paper:#F8F4EC;--card:#FFFCF6;--ink:#101A15;--ink-2:#3C4A42;--ink-3:#7A847C;
+  --green:#0E2A21;--green-2:#081C16;--green-tint:#EAEDE3;
+  --red:#A8392A;--red-tint:#F8E9E4;
+  --gold:#B08A4C;--gold-tint:#F4ECD9;
+  --line:#E3DCCB;--line-2:#D2C9B2;--radius:6px;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --text:"Inter","Public Sans",system-ui,sans-serif;
+}
+[dir="rtl"]{--display:"Amiri","Fraunces",serif;--text:"IBM Plex Sans Arabic","Inter",sans-serif}
+body{background:var(--paper)}
+h1,h2,h3{font-weight:500;letter-spacing:-.012em}
+h1{font-weight:400}
+.top{background:rgba(248,244,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-2)}
+.brand svg{width:40px;height:40px;flex:0 0 auto}
+.brand b{font-family:var(--display);font-weight:600;font-size:1.44rem;letter-spacing:.14em;text-transform:uppercase}
+.brand span{letter-spacing:.22em;color:var(--gold);font-size:.58rem}
+[dir="rtl"] .brand b{letter-spacing:0;font-size:1.66rem;font-weight:700}
+[dir="rtl"] .brand span{letter-spacing:.06em;font-size:.58rem}
+@media (max-width:560px){
+  .brand svg{width:36px;height:36px}
+  .brand b{font-size:1.24rem;letter-spacing:.1em}
+  [dir="rtl"] .brand b{font-size:1.42rem}
+  .brand span{font-size:.54rem;letter-spacing:.14em}
+  [dir="rtl"] .brand span{font-size:.54rem}
+}
+.search input{border-radius:3px;border-color:var(--line-2);background:var(--card);padding-block:.7rem}
+.chip,.langlink,.basket-btn,.add,.stepper,.card,.basket,.demo-note,.basket__empty,.search input,.aisle__img,.aisle button,.totals,.drawer__panel,.mbar{border-radius:5px}
+.chip{border-color:var(--line-2);letter-spacing:.03em;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+.basket-btn{background:var(--green);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;padding:.72rem 1rem;border-radius:4px;font-weight:500}
+.basket-btn .count{background:var(--gold);color:#1B1206;font-weight:600}
+.langlink{border-radius:3px;letter-spacing:.12em;text-transform:uppercase;font-size:.66rem}
+.aisles__head h2,.shelf__head h3{font-weight:500;letter-spacing:0}
+.aisle__label{font-weight:500}
+.aisle__label small{color:var(--gold);font-weight:600}
+.card{border-color:var(--line);box-shadow:none}
+.card__dept{color:var(--gold);letter-spacing:.2em}
+.card__name{font-weight:500;font-size:1.03rem}
+.price{font-family:var(--display);font-size:1.06rem;font-weight:500}
+.price small{font-family:var(--text);font-size:.68rem}
+.add{border:1px solid var(--green);color:var(--green);font-weight:500;letter-spacing:.03em}
+.add:hover{background:var(--green);color:var(--paper)}
+.hero h1{font-weight:400;letter-spacing:-.022em}
+.strip__facts b,.stat b,.totals .grand{font-family:var(--display);font-weight:500}
+.basket h2{font-weight:500}
+.foot b,.foot__brand b{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:1rem}
+.demo-note{border-color:rgba(176,138,76,.5);background:rgba(176,138,76,.09);color:#4A3A17}
+.langlink[lang="ar"]{letter-spacing:0;text-transform:none;font-size:.82rem;font-weight:500}
+[dir="rtl"] .basket-btn{letter-spacing:0;text-transform:none;font-size:.78rem}
+h1 em,h2 em{font-style:italic;color:var(--gold)}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#shop">Skip to the shop</a>
 
 <header class="top">
   <div class="wrap top__row">
-    <a class="brand" href="#top" aria-label="Sahla Market, home">
-      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <rect width="32" height="32" rx="7" fill="#1c5d3f"/>
-        <path d="M8 13h16l-1.6 10.2a2 2 0 0 1-2 1.8H11.6a2 2 0 0 1-2-1.8L8 13z" fill="none" stroke="#f7f4ec" stroke-width="1.7"/>
-        <path d="M12.4 13a3.6 3.6 0 0 1 7.2 0" fill="none" stroke="#e8b23a" stroke-width="1.7"/>
+    <a class="brand" href="#top" aria-label="Zaad, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect width="40" height="40" rx="4" fill="#0E2A21"/>
+        <path d="M14.4 16.6v-2.5a3.4 3.4 0 0 1 6.8 0v2.5" fill="none" stroke="#C6A15B" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M11.6 16.6h16.8l-1.3 13.2a1.8 1.8 0 0 1-1.8 1.6H14.7a1.8 1.8 0 0 1-1.8-1.6z" fill="#C6A15B"/>
+        <path d="M11.6 19.9h16.8" stroke="#0E2A21" stroke-width="1.7" opacity=".5"/>
+        <path d="M22.9 15.9c-.6-3.3.6-6 3.6-7.7 1 3.2-.1 6.1-3.6 7.7z" fill="#C6A15B"/>
+        <path d="M23.4 15.4c1.2-2.1 2.4-3.6 3.9-4.7" stroke="#0E2A21" stroke-width="1" fill="none" opacity=".55"/>
       </svg>
-      <span><b>Sahla</b><span>Market · Cairo</span></span>
+      <span><b>Zaad</b><span>Provisions · Cairo</span></span>
     </a>
 
     <div class="search">
@@ -389,7 +445,7 @@
 <footer class="foot">
   <div class="wrap foot__grid">
     <div>
-      <b>Sahla Market</b>
+      <b>Zaad</b>
       <p>A neighbourhood grocer in Maadi, Cairo. Fruit and veg, dairy, bread, pantry staples and household goods, delivered in two-hour slots.</p>
     </div>
     <div>
@@ -411,8 +467,8 @@
       </ul>
     </div>
     <div class="legal">
-      <p>© 2026 Sahla Market.</p>
-      <p>Sahla Market is a fictional shop. This page is a self-initiated design-to-code sample, built in HTML and CSS by Fatima Shaheen. Products, prices, slots and contact details are placeholders, and every photograph is a stock image standing in for the shop's own.</p>
+      <p>© 2026 Zaad.</p>
+      <p>Zaad is a fictional shop. This page is a self-initiated design-to-code sample, built in HTML and CSS by Fatima Shaheen. Products, prices, slots and contact details are placeholders, and every photograph is a stock image standing in for the shop's own.</p>
     </div>
   </div>
 </footer>
