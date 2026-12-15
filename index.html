@@ -257,15 +257,14 @@
   /* offers banner */
   .offers{background:var(--green);color:#F3EEE2;border-bottom:1px solid var(--green-2)}
   .offers__inner{display:flex;align-items:stretch;gap:.7rem 1.2rem;justify-content:space-between;flex-wrap:wrap;padding-block:.7rem}
-  .offers__viewport{flex:1 1 22rem;min-width:0;overflow:hidden;border-radius:12px;height:190px}
+  .offers__viewport{flex:1 1 22rem;min-width:0;overflow:hidden;border-radius:14px;height:210px}
   .offers__track{display:flex;margin:0;padding:0;list-style:none;transition:transform .45s cubic-bezier(.25,.7,.3,1);will-change:transform}
-  .offer{flex:0 0 100%;min-width:0;height:100%;display:flex;align-items:stretch;background:var(--green-2);border-radius:12px;overflow:hidden}
-  .offer__img{width:auto;height:100%;max-width:38%;object-fit:cover;display:block;flex:none}
-  .offer__body{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.4rem;padding:.85rem 1.1rem;min-width:0}
-  .offer--plain{background:transparent;justify-content:center;text-align:center}
-  .offer--plain .offer__body{align-items:center;padding-block:1.4rem}
-  .offer__tag{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(198,161,91,.55);border-radius:999px;padding:.18rem .5rem;white-space:nowrap}
-  .offer__line{margin:0;font-size:1rem}
+  .offer{position:relative;flex:0 0 100%;min-width:0;height:100%;overflow:hidden;border-radius:14px;background:var(--green-2)}
+  .offer__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .offer::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,26,19,.9) 0%,rgba(6,26,19,.55) 45%,rgba(6,26,19,.12) 100%);pointer-events:none}
+  .offer__body{position:absolute;inset:auto 0 0 0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;padding:.9rem 1.1rem}
+  .offer__tag{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(198,161,91,.6);border-radius:999px;padding:.18rem .5rem;white-space:nowrap;background:rgba(6,26,19,.35)}
+  .offer__line{margin:0;font-size:1rem;color:#F7F4EA}
   .offer__line b{font-weight:600}
   .offers__link{color:#F3EEE2;font-size:.78rem;text-decoration:none;border-bottom:1px solid rgba(243,238,226,.45);white-space:nowrap}
   .offers__link:hover{border-bottom-color:#F3EEE2}
@@ -276,15 +275,12 @@
   .offers__toggle{font:inherit;font-size:.72rem;letter-spacing:.04em;color:#F3EEE2;background:transparent;border:1px solid rgba(243,238,226,.45);border-radius:999px;padding:.24rem .6rem;cursor:pointer}
   .offers__toggle:hover{border-color:#F3EEE2}
   [dir="rtl"] .offer__tag{letter-spacing:0;text-transform:none;font-size:.68rem}
+  [dir="rtl"] .offer__body{align-items:flex-end}
   @media (max-width:700px){
     .offers__inner{gap:.55rem;padding-block:.6rem}
-    .offers__viewport{flex:1 1 100%;height:auto}
-    .offer{flex-direction:column}
-    .offer__img{width:100%;height:auto;max-width:none;aspect-ratio:16/9;max-height:170px;object-fit:cover}
-    .offer__body{padding:.6rem .75rem .75rem;gap:.3rem}
-    .offer__line{font-size:.92rem}
+    .offers__viewport{flex:1 1 100%;height:230px}
+    .offer__line{font-size:.95rem}
     .offers__ctl{width:100%;justify-content:space-between}
-    .offer--plain .offer__body{padding-block:1.5rem}
   }
   @media (prefers-reduced-motion: reduce){
     .offers__track{transition:none}
@@ -303,6 +299,21 @@
     .chip{transition:none}
     .drawer,.drawer__panel{transition:none}
     .drawer__panel,[dir="rtl"] .drawer__panel{transform:none}
+  }
+  /* page motion */
+  .strip figure img{transform:translate3d(0,var(--hero-y,0px),0) scale(1.04);will-change:transform}
+  .top{transition:box-shadow .2s ease,background-color .2s ease}
+  .top.is-scrolled{box-shadow:0 8px 18px -14px rgba(0,0,0,.5);background:rgba(251,250,246,.96)}
+  .card{transition:transform .18s ease,box-shadow .18s ease}
+  .card:hover,.card:focus-within{animation:none;transform:translateY(-3px);box-shadow:0 14px 24px -18px rgba(0,0,0,.5)}
+  html.js [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+  html.js [data-reveal].is-in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .strip figure img{transform:none}
+    .top{transition:none}
+    .card{transition:none}
+    .card:hover,.card:focus-within{animation:none;transform:none;box-shadow:0 0 0 1px var(--green) inset}
+    html.js [data-reveal]{transition:none;transform:none}
   }
 </style>
 <style>
@@ -399,21 +410,22 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
     <div class="wrap offers__inner">
       <div class="offers__viewport">
         <ul class="offers__track" id="offers-list">
-          <li class="offer offer--plain is-on">
+          <li class="offer is-on" data-link="Shop the shelves">
+            <img class="offer__img" src="https://images.pexels.com/photos/31930012/pexels-photo-31930012.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Crates of vegetables and fruit stacked on a market stall." width="1200" height="800" loading="eager" decoding="async">
             <div class="offer__body">
               <span class="offer__tag">Delivery</span>
               <p class="offer__line"><b>Free delivery</b> on baskets over EGP 250</p>
             </div>
           </li>
-          <li class="offer">
-            <img class="offer__img" src="https://images.pexels.com/photos/8827356/pexels-photo-8827356.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="A stall piled with peppers, greens and root vegetables." width="900" height="675" loading="lazy" decoding="async">
+          <li class="offer" data-link="See the produce">
+            <img class="offer__img" src="https://images.pexels.com/photos/8827356/pexels-photo-8827356.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="A stall piled with peppers, greens and root vegetables." width="1200" height="800" loading="lazy" decoding="async">
             <div class="offer__body">
               <span class="offer__tag">Fruit &amp; veg</span>
               <p class="offer__line"><b>Seasonal veg box</b> &mdash; EGP 150</p>
             </div>
           </li>
-          <li class="offer">
-            <img class="offer__img" src="https://images.pexels.com/photos/8108049/pexels-photo-8108049.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Two bowls of rice, one white and one wild, seen from above." width="900" height="675" loading="lazy" decoding="async">
+          <li class="offer" data-link="See the pantry">
+            <img class="offer__img" src="https://images.pexels.com/photos/8108049/pexels-photo-8108049.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Two bowls of rice, one white and one wild, seen from above." width="1200" height="800" loading="lazy" decoding="async">
             <div class="offer__body">
               <span class="offer__tag">Pantry</span>
               <p class="offer__line"><b>Basmati rice</b> EGP 78 &middot; <b>Olive oil</b> EGP 240</p>
@@ -918,12 +930,7 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
     var sec=document.getElementById('offers');
     if(!slides.length||!dotsWrap||!toggle||!sec) return;
     var linkEl=document.getElementById('offers-link');
-    var linkLabels=slides.map(function(s){
-      var a=s.querySelector('.offer__link');
-      var t=a?a.textContent:'';
-      if(a&&a.parentNode){a.parentNode.removeChild(a);}
-      return t;
-    });
+    var linkLabels=slides.map(function(s){ return s.getAttribute('data-link')||''; });
     var labelPause='Pause offers', labelPlay='Play offers';
     var i=0, timer=null, stopped=false;
     var reduce=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
@@ -959,6 +966,55 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
     show(0); startTimer();
   })();
 
+
+  /* page motion: hero, header, reveals, fly to basket */
+  (function(){
+    var doc=document.documentElement;
+    doc.classList.add('js');
+    var reduce=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+    function still(){return !!(reduce&&reduce.matches);}
+    var top=document.querySelector('.top'), hero=document.querySelector('.strip'), ticking=false;
+    function frame(){
+      ticking=false;
+      var y=window.pageYOffset||doc.scrollTop||0;
+      if(top){ top.classList.toggle('is-scrolled', y>24); }
+      if(hero){ hero.style.setProperty('--hero-y', still()?'0px':Math.min(24,Math.round(y*0.05))+'px'); }
+    }
+    function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(frame); } }
+    window.addEventListener('scroll',onScroll,{passive:true}); frame();
+
+    var revealSel=['.strip','#aisles','footer'];
+    var rev=[];
+    revealSel.forEach(function(sel){
+      var el=document.querySelector(sel);
+      if(el){ el.setAttribute('data-reveal',''); rev.push(el); }
+    });
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } });
+      },{rootMargin:'0px 0px -6% 0px',threshold:0.08});
+      rev.forEach(function(el){ io.observe(el); });
+    } else { rev.forEach(function(el){ el.classList.add('is-in'); }); }
+
+    var basketBtn=document.getElementById('open-basket');
+    document.addEventListener('click',function(e){
+      var b=e.target&&e.target.closest?e.target.closest('.card .ctl button'):null;
+      if(!b||!basketBtn||still()||!basketBtn.animate) return;
+      var card=b.closest('.card'), fig=card&&card.querySelector('figure img');
+      if(!fig) return;
+      var a=fig.getBoundingClientRect(), t=basketBtn.getBoundingClientRect();
+      if(!a.width) return;
+      var ghost=fig.cloneNode(true);
+      ghost.style.cssText='position:fixed;left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px;border-radius:10px;z-index:80;pointer-events:none;object-fit:cover;margin:0';
+      document.body.appendChild(ghost);
+      var dx=(t.left+t.width/2)-(a.left+a.width/2), dy=(t.top+t.height/2)-(a.top+a.height/2);
+      var anim=ghost.animate([
+        {transform:'translate(0,0) scale(1)',opacity:1},
+        {transform:'translate('+dx+'px,'+dy+'px) scale(.12)',opacity:.3}
+      ],{duration:420,easing:'cubic-bezier(.3,.7,.4,1)'});
+      anim.onfinish=function(){ if(ghost.parentNode){ ghost.parentNode.removeChild(ghost); } };
+    },true);
+  })();
 
 })();
 </script>
