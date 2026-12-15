@@ -256,34 +256,38 @@
 @media (max-width:680px){.top__row{grid-template-columns:minmax(0,1fr) auto auto}.basket-btn{grid-column:3}}
   /* offers banner */
   .offers{background:var(--green);color:#F3EEE2;border-bottom:1px solid var(--green-2)}
-  .offers__inner{display:flex;align-items:center;gap:.9rem 1.2rem;justify-content:space-between;flex-wrap:wrap;padding-block:.65rem}
-  .offers__list{display:grid;flex:1 1 20rem;min-width:0;margin:0;padding:0;list-style:none}
-  .offer{grid-area:1/1;display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .4s ease,transform .4s ease,visibility .4s}
-  .offer.is-on{opacity:1;visibility:visible;transform:none}
+  .offers__inner{display:flex;align-items:stretch;gap:.7rem 1.2rem;justify-content:space-between;flex-wrap:wrap;padding-block:.7rem}
+  .offers__viewport{flex:1 1 22rem;min-width:0;overflow:hidden;border-radius:12px;height:190px}
+  .offers__track{display:flex;margin:0;padding:0;list-style:none;transition:transform .45s cubic-bezier(.25,.7,.3,1);will-change:transform}
+  .offer{flex:0 0 100%;min-width:0;height:100%;display:flex;align-items:stretch;background:var(--green-2);border-radius:12px;overflow:hidden}
+  .offer__img{width:auto;height:100%;max-width:38%;object-fit:cover;display:block;flex:none}
+  .offer__body{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.4rem;padding:.85rem 1.1rem;min-width:0}
+  .offer--plain{background:transparent;justify-content:center;text-align:center}
+  .offer--plain .offer__body{align-items:center;padding-block:1.4rem}
   .offer__tag{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(198,161,91,.55);border-radius:999px;padding:.18rem .5rem;white-space:nowrap}
-  .offer__line{margin:0;font-size:.9rem}
+  .offer__line{margin:0;font-size:1rem}
   .offer__line b{font-weight:600}
-  .offer__link{color:#F3EEE2;font-size:.78rem;text-decoration:none;border-bottom:1px solid rgba(243,238,226,.45);white-space:nowrap}
-  .offer__link:hover{border-bottom-color:#F3EEE2}
+  .offers__link{color:#F3EEE2;font-size:.78rem;text-decoration:none;border-bottom:1px solid rgba(243,238,226,.45);white-space:nowrap}
+  .offers__link:hover{border-bottom-color:#F3EEE2}
   .offers__ctl{display:flex;align-items:center;gap:.6rem;flex:0 0 auto}
   .offers__dots{display:flex;align-items:center;gap:.4rem}
   .offers__dot{width:.5rem;height:.5rem;padding:0;border-radius:50%;border:1px solid rgba(243,238,226,.6);background:transparent;cursor:pointer;transition:background .25s ease,transform .25s ease}
   .offers__dot.is-on{background:var(--gold);border-color:var(--gold);transform:scale(1.15)}
   .offers__toggle{font:inherit;font-size:.72rem;letter-spacing:.04em;color:#F3EEE2;background:transparent;border:1px solid rgba(243,238,226,.45);border-radius:999px;padding:.24rem .6rem;cursor:pointer}
   .offers__toggle:hover{border-color:#F3EEE2}
-  .offers__link{color:#F3EEE2;font-size:.78rem;text-decoration:none;border-bottom:1px solid rgba(243,238,226,.45);white-space:nowrap}
-  .offers__link:hover{border-bottom-color:#F3EEE2}
-  @media (max-width:640px){
-    .offers__inner{gap:.3rem 1rem;padding-block:.5rem}
-    .offers__list{flex:1 1 100%}
-    .offers__ctl{width:100%;justify-content:space-between}
-    .offer{gap:.4rem}
-    .offer__line{font-size:.84rem}
-    .offer__tag{font-size:.55rem;padding:.14rem .45rem}
-  }
   [dir="rtl"] .offer__tag{letter-spacing:0;text-transform:none;font-size:.68rem}
+  @media (max-width:700px){
+    .offers__inner{gap:.55rem;padding-block:.6rem}
+    .offers__viewport{flex:1 1 100%;height:auto}
+    .offer{flex-direction:column}
+    .offer__img{width:100%;height:auto;max-width:none;aspect-ratio:16/9;max-height:170px;object-fit:cover}
+    .offer__body{padding:.6rem .75rem .75rem;gap:.3rem}
+    .offer__line{font-size:.92rem}
+    .offers__ctl{width:100%;justify-content:space-between}
+    .offer--plain .offer__body{padding-block:1.5rem}
+  }
   @media (prefers-reduced-motion: reduce){
-    .offer{transition:none;transform:none}
+    .offers__track{transition:none}
     .offers__dot{transition:none}
   }
 
@@ -393,23 +397,30 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
 <main>
   <section class="offers" id="offers" aria-label="This week at Zaad" aria-roledescription="carousel">
     <div class="wrap offers__inner">
-      <ul class="offers__list" id="offers-list">
-        <li class="offer is-on">
-          <span class="offer__tag">Delivery</span>
-          <p class="offer__line"><b>Free delivery</b> on baskets over EGP 250</p>
-          <a class="offer__link" href="#shop">Shop the shelves</a>
-        </li>
-        <li class="offer" aria-hidden="true">
-          <span class="offer__tag">Fruit &amp; veg</span>
-          <p class="offer__line"><b>Seasonal veg box</b> &mdash; EGP 150</p>
-          <a class="offer__link" href="#shop">See the produce</a>
-        </li>
-        <li class="offer" aria-hidden="true">
-          <span class="offer__tag">Pantry</span>
-          <p class="offer__line"><b>Basmati rice</b> EGP 78 &middot; <b>Olive oil</b> EGP 240</p>
-          <a class="offer__link" href="#shop">See the pantry</a>
-        </li>
-      </ul>
+      <div class="offers__viewport">
+        <ul class="offers__track" id="offers-list">
+          <li class="offer offer--plain is-on">
+            <div class="offer__body">
+              <span class="offer__tag">Delivery</span>
+              <p class="offer__line"><b>Free delivery</b> on baskets over EGP 250</p>
+            </div>
+          </li>
+          <li class="offer">
+            <img class="offer__img" src="https://images.pexels.com/photos/8827356/pexels-photo-8827356.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="A stall piled with peppers, greens and root vegetables." width="900" height="675" loading="lazy" decoding="async">
+            <div class="offer__body">
+              <span class="offer__tag">Fruit &amp; veg</span>
+              <p class="offer__line"><b>Seasonal veg box</b> &mdash; EGP 150</p>
+            </div>
+          </li>
+          <li class="offer">
+            <img class="offer__img" src="https://images.pexels.com/photos/8108049/pexels-photo-8108049.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Two bowls of rice, one white and one wild, seen from above." width="900" height="675" loading="lazy" decoding="async">
+            <div class="offer__body">
+              <span class="offer__tag">Pantry</span>
+              <p class="offer__line"><b>Basmati rice</b> EGP 78 &middot; <b>Olive oil</b> EGP 240</p>
+            </div>
+          </li>
+        </ul>
+      </div>
       <div class="offers__ctl">
         <a class="offers__link" id="offers-link" href="#shop">Shop the shelves</a>
         <div class="offers__dots" id="offers-dots" role="tablist" aria-label="Offers"></div>
@@ -923,15 +934,17 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
       b.addEventListener('click',function(){ show(n); stopTimer(); });
       dotsWrap.appendChild(b); return b;
     });
+    var track=list, rtl=getComputedStyle(sec).direction==='rtl';
     function show(n){
       i=n;
+      track.style.transform='translateX('+((rtl?1:-1)*n*100)+'%)';
       slides.forEach(function(s,k){ s.classList.toggle('is-on',k===n); s.setAttribute('aria-hidden',k===n?'false':'true'); });
       dots.forEach(function(d,k){ d.classList.toggle('is-on',k===n); d.setAttribute('aria-selected',k===n?'true':'false'); });
       if(linkEl&&linkLabels[n]){linkEl.textContent=linkLabels[n];}
     }
     function tick(){ show((i+1)%slides.length); }
     function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } }
-    function startTimer(){ if(stopped||(reduce&&reduce.matches)) return; stopTimer(); timer=setInterval(tick,4000); }
+    function startTimer(){ if(stopped) return; stopTimer(); timer=setInterval(tick,4000); }
     function setStopped(v){
       stopped=v; toggle.setAttribute('aria-pressed',v?'true':'false');
       toggle.textContent=v?labelPlay:labelPause;
@@ -942,7 +955,7 @@ h1 em,h2 em{font-style:italic;color:var(--gold)}
     sec.addEventListener('mouseleave',function(){ if(!stopped) startTimer(); });
     sec.addEventListener('focusin',stopTimer);
     sec.addEventListener('focusout',function(){ if(!stopped) startTimer(); });
-    if(reduce&&reduce.addEventListener){ reduce.addEventListener('change',function(){ if(reduce.matches){ stopTimer(); } else if(!stopped){ startTimer(); } }); }
+    if(reduce&&reduce.addEventListener){ reduce.addEventListener('change',function(){ if(!stopped){ startTimer(); } }); }
     show(0); startTimer();
   })();
 
