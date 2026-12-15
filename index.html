@@ -223,6 +223,13 @@
   .shelf__head a:hover{border-bottom-color:currentColor}
   .shelf__row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(168px,1fr);gap:.8rem;overflow-x:auto;padding-bottom:.6rem;scroll-snap-type:x proximity}
   .shelf__row .card{scroll-snap-align:start}
+  /* keep the shelves inside the phone viewport */
+  .shop>*{min-width:0}
+  .shelves,.shelf,.shelf__head,.shelf__row{min-width:0}
+  .shelf__row{grid-auto-columns:minmax(150px,1fr)}
+  .shelf__row .card{min-width:0}
+  .card figure,.card img{min-width:0;max-width:100%}
+  @media (max-width:900px){.shelf__row{grid-auto-columns:minmax(150px,44vw)}}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @keyframes pop{0%,100%{transform:scale(1)}45%{transform:scale(1.28)}}
   .card,.aisle{animation:rise .34s ease both}
