@@ -204,6 +204,8 @@
   .meter__bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .25s ease}
   .meter__note{font-size:.72rem;color:var(--ink-3);margin:.35rem 0 0}
   .empty .add{margin-top:.7rem}
+  .demo-note{margin:0 0 .2rem;padding:.6rem .7rem;border:1px solid rgba(232,178,58,.55);background:rgba(232,178,58,.12);border-radius:10px;font-size:.76rem;line-height:1.45;color:#5a4409}
+  .demo-note b{font-family:var(--display)}
 </style>
 </head>
 <body id="top">
@@ -278,6 +280,7 @@
           <div class="grand"><span>Total</span><span id="grand">EGP 0</span></div>
         </div>
         <form class="form" id="checkout" novalidate hidden>
+          <p class="demo-note" id="demo-note"><b>Demo checkout.</b> This is a sample shop. No order is placed, nothing is delivered and nothing is paid. The details below stay in this browser tab and are never sent.</p>
           <div class="field">
             <label for="c-name">Name</label>
             <input id="c-name" name="name" type="text" autocomplete="name" aria-describedby="e-name">
@@ -300,11 +303,11 @@
             </select>
             <span class="err" id="e-slot" role="alert"></span>
           </div>
-          <button class="checkout" type="submit">Place the order</button>
-          <p class="note">Paying on delivery, by card or in cash. Nothing is charged on this page.</p>
+          <button class="checkout" type="submit">Preview the order (demo)</button>
+          <p class="note">Nothing is submitted, stored on a server, or charged. This page has no payment step at all.</p>
         </form>
         <div class="done" id="done" hidden aria-live="polite">
-          <h3>Order placed.</h3>
+          <h3>Demo order preview.</h3>
           <p id="done-text"></p>
           <button class="add" type="button" id="again" style="margin-top:.6rem">Start another basket</button>
         </div>
@@ -592,7 +595,7 @@
     if(first){first.focus();return;}
     var name=document.getElementById('c-name').value.trim().split(' ')[0];
     var slot=document.getElementById('c-slot').value;
-    document.getElementById('done-text').textContent='Thank you, '+name+'. '+units()+' items, '+money(subtotal()+deliveryFee())+', coming '+slot.toLowerCase()+'. Pay on delivery, card or cash.';
+    document.getElementById('done-text').textContent='Nothing was ordered or sent. Here is what a real order would look like: '+units()+' items, '+money(subtotal()+deliveryFee())+', for '+slot.toLowerCase()+', addressed to '+name+'. This preview is not saved anywhere.';
     try{localStorage.removeItem('sahla-basket');}catch(e){}
     formEl.hidden=true; doneEl.hidden=false;
     linesEl.innerHTML=''; totalsEl.hidden=true; emptyEl.hidden=true;
