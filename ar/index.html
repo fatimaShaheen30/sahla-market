@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سهلة ماركت — بقالة توصلك في القاهرة</title>
-<meta name="description" content="سهلة ماركت بقالة الحي في القاهرة: خضار وفاكهة، وألبان، وخبز، ومؤونة، ومنتجات منزلية، تُعبَّأ يدوياً وتوصلك في مواعيد من ساعتين.">
-<meta name="theme-color" content="#1c5d3f">
-<meta property="og:title" content="سهلة ماركت — بقالة توصلك في القاهرة">
+<title>زاد — مؤونة البيت توصلك في القاهرة</title>
+<meta name="description" content="زاد بيت المؤونة في القاهرة: خضار وفاكهة، وألبان، وخبز، ومؤونة، ومنتجات منزلية، تُختار بعناية وتوصلك في مواعيد من ساعتين.">
+<meta name="theme-color" content="#0E2A21">
+<meta property="og:title" content="زاد — مؤونة البيت توصلك في القاهرة">
 <meta property="og:description" content="خضار وفاكهة وألبان وخبز ومؤونة، توصلك في القاهرة في مواعيد من ساعتين.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c5d3f'/%3E%3Cpath d='M8 13h16l-1.6 10.2a2 2 0 0 1-2 1.8H11.6a2 2 0 0 1-2-1.8L8 13z' fill='none' stroke='%23f7f4ec' stroke-width='1.7'/%3E%3Cpath d='M12.4 13a3.6 3.6 0 0 1 7.2 0' fill='none' stroke='%23e8b23a' stroke-width='1.7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&family=Cairo:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#fbfaf6;
@@ -262,19 +262,76 @@
 .top__row{grid-template-columns:auto minmax(0,1fr) auto auto}
 @media (max-width:680px){.top__row{grid-template-columns:minmax(0,1fr) auto auto}.basket-btn{grid-column:3}}
 </style>
+<script>function saPlural(n){if(n<=2)return 'صنف';if(n>=3&&n<=10)return 'أصناف';return 'صنفاً';}</script>
+<style>
+:root{
+  --paper:#F8F4EC;--card:#FFFCF6;--ink:#101A15;--ink-2:#3C4A42;--ink-3:#7A847C;
+  --green:#0E2A21;--green-2:#081C16;--green-tint:#EAEDE3;
+  --red:#A8392A;--red-tint:#F8E9E4;
+  --gold:#B08A4C;--gold-tint:#F4ECD9;
+  --line:#E3DCCB;--line-2:#D2C9B2;--radius:6px;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --text:"Inter","Public Sans",system-ui,sans-serif;
+}
+[dir="rtl"]{--display:"Amiri","Fraunces",serif;--text:"IBM Plex Sans Arabic","Inter",sans-serif}
+body{background:var(--paper)}
+h1,h2,h3{font-weight:500;letter-spacing:-.012em}
+h1{font-weight:400}
+.top{background:rgba(248,244,236,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line-2)}
+.brand svg{width:40px;height:40px;flex:0 0 auto}
+.brand b{font-family:var(--display);font-weight:600;font-size:1.44rem;letter-spacing:.14em;text-transform:uppercase}
+.brand span{letter-spacing:.22em;color:var(--gold);font-size:.58rem}
+[dir="rtl"] .brand b{letter-spacing:0;font-size:1.66rem;font-weight:700}
+[dir="rtl"] .brand span{letter-spacing:.06em;font-size:.58rem}
+@media (max-width:560px){
+  .brand svg{width:36px;height:36px}
+  .brand b{font-size:1.24rem;letter-spacing:.1em}
+  [dir="rtl"] .brand b{font-size:1.42rem}
+  .brand span{font-size:.54rem;letter-spacing:.14em}
+  [dir="rtl"] .brand span{font-size:.54rem}
+}
+.search input{border-radius:3px;border-color:var(--line-2);background:var(--card);padding-block:.7rem}
+.chip,.langlink,.basket-btn,.add,.stepper,.card,.basket,.demo-note,.basket__empty,.search input,.aisle__img,.aisle button,.totals,.drawer__panel,.mbar{border-radius:5px}
+.chip{border-color:var(--line-2);letter-spacing:.03em;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+.basket-btn{background:var(--green);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;padding:.72rem 1rem;border-radius:4px;font-weight:500}
+.basket-btn .count{background:var(--gold);color:#1B1206;font-weight:600}
+.langlink{border-radius:3px;letter-spacing:.12em;text-transform:uppercase;font-size:.66rem}
+.aisles__head h2,.shelf__head h3{font-weight:500;letter-spacing:0}
+.aisle__label{font-weight:500}
+.aisle__label small{color:var(--gold);font-weight:600}
+.card{border-color:var(--line);box-shadow:none}
+.card__dept{color:var(--gold);letter-spacing:.2em}
+.card__name{font-weight:500;font-size:1.03rem}
+.price{font-family:var(--display);font-size:1.06rem;font-weight:500}
+.price small{font-family:var(--text);font-size:.68rem}
+.add{border:1px solid var(--green);color:var(--green);font-weight:500;letter-spacing:.03em}
+.add:hover{background:var(--green);color:var(--paper)}
+.hero h1{font-weight:400;letter-spacing:-.022em}
+.strip__facts b,.stat b,.totals .grand{font-family:var(--display);font-weight:500}
+.basket h2{font-weight:500}
+.foot b,.foot__brand b{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:1rem}
+.demo-note{border-color:rgba(176,138,76,.5);background:rgba(176,138,76,.09);color:#4A3A17}
+.langlink[lang="ar"]{letter-spacing:0;text-transform:none;font-size:.82rem;font-weight:500}
+[dir="rtl"] .basket-btn{letter-spacing:0;text-transform:none;font-size:.78rem}
+h1 em,h2 em{font-style:italic;color:var(--gold)}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#shop">تخطَّ إلى المتجر</a>
 
 <header class="top">
   <div class="wrap top__row">
-    <a class="brand" href="#top" aria-label="سهلة ماركت، الصفحة الرئيسية">
-      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <rect width="32" height="32" rx="7" fill="#1c5d3f"/>
-        <path d="M8 13h16l-1.6 10.2a2 2 0 0 1-2 1.8H11.6a2 2 0 0 1-2-1.8L8 13z" fill="none" stroke="#f7f4ec" stroke-width="1.7"/>
-        <path d="M12.4 13a3.6 3.6 0 0 1 7.2 0" fill="none" stroke="#e8b23a" stroke-width="1.7"/>
+    <a class="brand" href="#top" aria-label="زاد، الصفحة الرئيسية">
+      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect width="40" height="40" rx="4" fill="#0E2A21"/>
+        <path d="M14.4 16.6v-2.5a3.4 3.4 0 0 1 6.8 0v2.5" fill="none" stroke="#C6A15B" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M11.6 16.6h16.8l-1.3 13.2a1.8 1.8 0 0 1-1.8 1.6H14.7a1.8 1.8 0 0 1-1.8-1.6z" fill="#C6A15B"/>
+        <path d="M11.6 19.9h16.8" stroke="#0E2A21" stroke-width="1.7" opacity=".5"/>
+        <path d="M22.9 15.9c-.6-3.3.6-6 3.6-7.7 1 3.2-.1 6.1-3.6 7.7z" fill="#C6A15B"/>
+        <path d="M23.4 15.4c1.2-2.1 2.4-3.6 3.9-4.7" stroke="#0E2A21" stroke-width="1" fill="none" opacity=".55"/>
       </svg>
-      <span><b>سهلة</b><span>ماركت · القاهرة</span></span>
+      <span><b>زاد</b><span>مؤونة · القاهرة</span></span>
     </a>
 
     <div class="search">
@@ -299,12 +356,12 @@
   <section class="wrap strip">
     <div>
       <h1>دكانة الحي، بقت على بابك.</h1>
-      <p>نعبّئ الطلب باليد من فرعنا في المعادي: الخضار والفاكهة من السوق في الصباح، والخبز من الفرن المجاور، ومؤونة البيت التي تنفد ليلة الثلاثاء. مواعيد توصيل من ساعتين، سبعة أيام في الأسبوع.</p>
+      <p>نعبّئ الطلب باليد من فرعنا في المعادي: الخضار والفاكهة من السوق في الصباح، والخبز من الفرن المجاور، ومؤونة البيت التي تنفد ليلة الثلاثاء. التوصيل خلال ساعتين، سبعة أيام في الأسبوع.</p>
       <div class="strip__facts">
         <div><b>ساعتان</b>مدة التوصيل</div>
         <div><b>250 ج.م</b>توصيل مجاني فوق</div>
-        <div><b>7 أيام</b>8:00–22:00</div>
-        <div><b>صفر</b>استبدال بدون سؤالك</div>
+        <div><b>7 أيام</b>من <bdi dir="ltr">8:00</bdi> إلى <bdi dir="ltr">22:00</bdi></div>
+        <div><b>صفر</b>استبدال بدون أسئلة</div>
       </div>
     </div>
     <figure>
@@ -362,9 +419,9 @@
             <span class="err" id="e-address" role="alert"></span>
           </div>
           <div class="field">
-            <label for="c-slot">ميعاد التوصيل</label>
+            <label for="c-slot">موعد التوصيل</label>
             <select id="c-slot" name="slot" aria-describedby="e-slot">
-              <option value="">اختر ميعاداً</option>
+              <option value="">اختر موعداً</option>
             </select>
             <span class="err" id="e-slot" role="alert"></span>
           </div>
@@ -399,7 +456,7 @@
 <footer class="foot">
   <div class="wrap foot__grid">
     <div>
-      <b>سهلة ماركت</b>
+      <b>زاد</b>
       <p>بقالة الحي في المعادي، القاهرة. خضار وفاكهة، وألبان، وخبز، ومؤونة، ومنتجات منزلية، توصلك في مواعيد من ساعتين.</p>
     </div>
     <div>
@@ -416,13 +473,13 @@
       <ul>
         <li>14 شارع 9، المعادي</li>
         <li>القاهرة، مصر</li>
-        <li>8:00–22:00، سبعة أيام</li>
+        <li><bdi dir="ltr">8:00&ndash;22:00</bdi>، سبعة أيام</li>
         <li><a href="tel:+201000000000">+20 100 000 0000</a></li>
       </ul>
     </div>
     <div class="legal">
-      <p>© 2026 سهلة ماركت.</p>
-      <p>سهلة ماركت متجر خيالي. هذه الصفحة نموذج تصميم وبرمجة ذاتي، مبني بـ HTML وCSS، تصميم وتنفيذ فاطمة شاهين. المنتجات والأسعار والمواعيد وبيانات التواصل كلها افتراضية، وكل صورة هنا صورة جاهزة بديلاً عن صور المتجر.</p>
+      <p>© 2026 زاد.</p>
+      <p>زاد متجر خيالي. هذه الصفحة نموذج تصميم وبرمجة ذاتي، مبني بـ HTML وCSS، تصميم وتنفيذ فاطمة شاهين. المنتجات والأسعار والمواعيد وبيانات التواصل كلها افتراضية، وكل صورة هنا صورة جاهزة استُخدمت بدلاً من صور المتجر.</p>
     </div>
   </div>
 </footer>
@@ -521,7 +578,7 @@
   function render(){
     var list=visible();
     grid.innerHTML='';
-    resultsEl.textContent=list.length+' صنف'+(dept===ALLKEY?'':' في '+dept)+(query.trim()?' عن “'+query.trim()+'”':'');
+    resultsEl.textContent=list.length+' '+saPlural(list.length)+(dept===ALLKEY?'':' في '+dept)+(query.trim()?' عن “'+query.trim()+'”':'');
     if(dept===ALLKEY&&!query.trim()){
       grid.className='shelves';
       var i=0;
@@ -529,7 +586,7 @@
         var items=list.filter(function(p){return p.dept===d;});
         if(!items.length) return;
         var sec=document.createElement('section'); sec.className='shelf';
-        sec.innerHTML='<div class="shelf__head"><h3>'+d+'</h3><a href="#shop" data-dept="'+d+'">'+items.length+' صنف · اعرض الكل</a></div><div class="shelf__row"></div>';
+        sec.innerHTML='<div class="shelf__head"><h3>'+d+'</h3><a href="#shop" data-dept="'+d+'">'+items.length+' '+saPlural(items.length)+' · اعرض الكل</a></div><div class="shelf__row"></div>';
         var row=sec.querySelector('.shelf__row');
         items.forEach(function(p){ row.appendChild(card(p, i++)); });
         sec.querySelector('.shelf__head a').addEventListener('click',function(ev){ev.preventDefault();dept=d;syncChips();render();});
@@ -618,7 +675,7 @@
     countEl.textContent=units();
     if(units()>0){countEl.classList.remove('pop'); void countEl.offsetWidth; countEl.classList.add('pop');}
     document.getElementById('mbar-text').textContent=ids.length?(units()+' في السلة · '+money(subtotal())):'السلة فارغة';
-    document.getElementById('basket-meta').textContent=ids.length?(units()+' صنف'):'فارغة';
+    document.getElementById('basket-meta').textContent=ids.length?(units()+' '+saPlural(units())):'فارغة';
     linesEl.innerHTML='';
     emptyEl.hidden=ids.length>0;
     totalsEl.hidden=!ids.length;
@@ -679,7 +736,7 @@
     'c-name':function(v){return v.trim().length>=2?'':'اكتب اسم صاحب الطلب.';},
     'c-phone':function(v){return /^01[0125][0-9]{8}$/.test(v.trim())?'':'رقم موبايل مصري، 11 رقماً، يبدأ بـ 01.';},
     'c-address':function(v){return v.trim().length>=10?'':'الشارع والعمارة والدور، حتى يجدك المندوب.';},
-    'c-slot':function(v){return v?'':'اختر ميعاد التوصيل.';}
+    'c-slot':function(v){return v?'':'اختر موعد التوصيل.';}
   };
   function fieldOf(el){return el.closest('.field');}
   function setErr(el,msg){
@@ -705,7 +762,7 @@
     if(first){first.focus();return;}
     var name=document.getElementById('c-name').value.trim().split(' ')[0];
     var slot=document.getElementById('c-slot').value;
-    document.getElementById('done-text').textContent='لم يُسجَّل طلب ولم يُرسل شيء. هذا شكل الطلب لو كان حقيقياً: '+units()+' صنف، بإجمالي '+money(subtotal()+deliveryFee())+'، '+slot+'، باسم '+name+'. هذه المعاينة لا تُحفظ في أي مكان.';
+    document.getElementById('done-text').textContent='لم يُسجَّل طلب ولم يُرسل شيء. هذا شكل الطلب لو كان حقيقياً: '+units()+' '+saPlural(units())+'، بإجمالي '+money(subtotal()+deliveryFee())+'، '+slot+'، باسم '+name+'. هذه المعاينة لا تُحفظ في أي مكان.';
     try{localStorage.removeItem('sahla-basket');}catch(e){}
     formEl.hidden=true; doneEl.hidden=false;
     linesEl.innerHTML=''; totalsEl.hidden=true; emptyEl.hidden=true;
