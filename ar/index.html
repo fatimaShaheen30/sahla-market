@@ -204,6 +204,11 @@
   .meter__bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .25s ease}
   .meter__note{font-size:.72rem;color:var(--ink-3);margin:.35rem 0 0}
   .empty .add{margin-top:.7rem}
+  @media (max-width:900px){
+    .drawer__panel{display:flex;flex-direction:column;max-height:92vh}
+    #drawer-body{overflow:auto;min-height:0;display:flex;flex-direction:column}
+    .basket.in-drawer .totals{position:sticky;bottom:0;background:var(--paper);padding-block:.6rem;box-shadow:0 -10px 14px -14px rgba(0,0,0,.4)}
+  }
   .demo-note{margin:0 0 .2rem;padding:.6rem .7rem;border:1px solid rgba(232,178,58,.55);background:rgba(232,178,58,.12);border-radius:10px;font-size:.76rem;line-height:1.45;color:#5a4409}
   .demo-note b{font-family:var(--display)}
 </style>
@@ -401,9 +406,10 @@
     {id:'cleaner',name:'منظف أسطح',dept:'منزلية',unit:'سبراي 750 مل',price:48,img:'5217779',alt:'زجاجة سبراي خضراء على خلفية سادة.'}
   ];
   var DEPTS=['الكل','خضار وفاكهة','ألبان','مخبوزات','مؤونة','مشروبات','منزلية'];
+  var ALLKEY=DEPTS[0];
   var basket={};
   try{var saved=JSON.parse(localStorage.getItem('sahla-basket')||'{}');if(saved&&typeof saved==='object')basket=saved;}catch(e){basket={};}
-  var dept='All', query='';
+  var dept=ALLKEY, query='';
 
   var grid=document.getElementById('grid');
   var deptsEl=document.getElementById('depts');
@@ -422,7 +428,7 @@
 
   /* departments */
   DEPTS.forEach(function(d){
-    var n=d==='All'?P.length:P.filter(function(p){return p.dept===d;}).length;
+    var n=d===ALLKEY?P.length:P.filter(function(p){return p.dept===d;}).length;
     var b=document.createElement('button');
     b.type='button'; b.className='chip'; b.setAttribute('aria-pressed',d===dept?'true':'false');
     b.innerHTML='<b>'+d+'</b><small>'+n+'</small>';
@@ -438,7 +444,7 @@
   function visible(){
     var q=query.trim().toLowerCase();
     return P.filter(function(p){
-      var okDept=dept==='All'||p.dept===dept;
+      var okDept=dept===ALLKEY||p.dept===dept;
       var okQ=!q||p.name.toLowerCase().indexOf(q)>-1||p.dept.toLowerCase().indexOf(q)>-1||p.unit.toLowerCase().indexOf(q)>-1;
       return okDept&&okQ;
     });
@@ -449,12 +455,12 @@
   function render(){
     var list=visible();
     grid.innerHTML='';
-    resultsEl.textContent=list.length+' صنف'+(dept==='All'?'':' في '+dept)+(query.trim()?' عن “'+query.trim()+'”':'');
+    resultsEl.textContent=list.length+' صنف'+(dept===ALLKEY?'':' في '+dept)+(query.trim()?' عن “'+query.trim()+'”':'');
     if(!list.length){
       var e=document.createElement('div'); e.className='empty';
       e.innerHTML='<b>لا يوجد شيء على هذا الرف.</b><span>جرّب كلمة أخرى، أو امسح البحث لترى كل شيء.</span><button class="add" type="button" id="clear-all">امسح البحث</button>';
       e.querySelector('#clear-all').addEventListener('click',function(){
-        query=''; dept='All'; document.getElementById('q').value=''; document.getElementById('q-clear').hidden=true;
+        query=''; dept=ALLKEY; document.getElementById('q').value=''; document.getElementById('q-clear').hidden=true;
         [].forEach.call(deptsEl.children,function(c,i){c.setAttribute('aria-pressed',i===0?'true':'false');});
         render();
       });
