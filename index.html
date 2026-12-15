@@ -196,6 +196,14 @@
     .strip__facts b{font-size:1.05rem}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  /* interaction pass: meter, search clear */
+  .search__clear{position:absolute;inset-inline-end:.55rem;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--ink-3);font-size:1.05rem;line-height:1;cursor:pointer;padding:.3rem;border-radius:6px}
+  .search__clear:hover{color:var(--ink)}
+  .meter{margin:.1rem 0 .2rem}
+  .meter__bar{height:6px;border-radius:999px;background:rgba(28,93,63,.14);overflow:hidden}
+  .meter__bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .25s ease}
+  .meter__note{font-size:.72rem;color:var(--ink-3);margin:.35rem 0 0}
+  .empty .add{margin-top:.7rem}
 </style>
 </head>
 <body id="top">
@@ -216,6 +224,7 @@
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4" stroke-linecap="round"/></svg>
       <label for="q" class="skip">Search the shelves</label>
       <input id="q" type="search" placeholder="Search the shelves — milk, bread, lentils…" autocomplete="off">
+      <button class="search__clear" id="q-clear" type="button" aria-label="Clear the search" hidden>&times;</button>
     </div>
 
     <button class="basket-btn" id="open-basket" type="button" aria-controls="basket-panel">
@@ -261,6 +270,10 @@
         <ul class="lines" id="lines"></ul>
         <div class="totals" id="totals" hidden>
           <div><span>Subtotal</span><span id="subtotal">EGP 0</span></div>
+          <div class="meter" id="meter-wrap">
+            <div class="meter__bar"><span id="meter-fill"></span></div>
+            <p class="meter__note" id="meter-note"></p>
+          </div>
           <div><span>Delivery</span><span id="delivery">EGP 35</span></div>
           <div class="grand"><span>Total</span><span id="grand">EGP 0</span></div>
         </div>
@@ -370,6 +383,7 @@
   ];
   var DEPTS=['All','Fruit & veg','Dairy','Bakery','Pantry','Drinks','Household'];
   var basket={};
+  try{var saved=JSON.parse(localStorage.getItem('sahla-basket')||'{}');if(saved&&typeof saved==='object')basket=saved;}catch(e){basket={};}
   var dept='All', query='';
 
   var grid=document.getElementById('grid');
@@ -406,7 +420,7 @@
     var q=query.trim().toLowerCase();
     return P.filter(function(p){
       var okDept=dept==='All'||p.dept===dept;
-      var okQ=!q||p.name.toLowerCase().indexOf(q)>-1||p.dept.toLowerCase().indexOf(q)>-1;
+      var okQ=!q||p.name.toLowerCase().indexOf(q)>-1||p.dept.toLowerCase().indexOf(q)>-1||p.unit.toLowerCase().indexOf(q)>-1;
       return okDept&&okQ;
     });
   }
@@ -419,7 +433,12 @@
     resultsEl.textContent=list.length+(list.length===1?' item':' items')+(dept==='All'?'':' in '+dept)+(query.trim()?' for “'+query.trim()+'”':'');
     if(!list.length){
       var e=document.createElement('div'); e.className='empty';
-      e.innerHTML='<b>Nothing on that shelf.</b>Try another word, or clear the search to see everything.';
+      e.innerHTML='<b>Nothing on that shelf.</b><span>Try another word, or clear the search to see everything.</span><button class="add" type="button" id="clear-all">Clear search</button>';
+      e.querySelector('#clear-all').addEventListener('click',function(){
+        query=''; dept='All'; document.getElementById('q').value=''; document.getElementById('q-clear').hidden=true;
+        [].forEach.call(deptsEl.children,function(c,i){c.setAttribute('aria-pressed',i===0?'true':'false');});
+        render();
+      });
       grid.appendChild(e);
       return;
     }
@@ -467,6 +486,7 @@
 
   function setQty(id,q){
     if(q<=0){delete basket[id];}else{basket[id]=q;}
+    try{localStorage.setItem('sahla-basket',JSON.stringify(basket));}catch(e){}
     render(); renderBasket();
   }
 
@@ -513,6 +533,9 @@
       var fee=deliveryFee();
       document.getElementById('delivery').textContent=fee?money(fee):'Free';
       document.getElementById('grand').textContent=money(subtotal()+fee);
+      var s=subtotal(), need=Math.max(0,250-s);
+      document.getElementById('meter-fill').style.width=Math.min(100,Math.round(s/250*100))+'%';
+      document.getElementById('meter-note').textContent=need>0?('Add '+money(need)+' more for free delivery'):'Free delivery unlocked';
     }
   }
 
@@ -570,6 +593,7 @@
     var name=document.getElementById('c-name').value.trim().split(' ')[0];
     var slot=document.getElementById('c-slot').value;
     document.getElementById('done-text').textContent='Thank you, '+name+'. '+units()+' items, '+money(subtotal()+deliveryFee())+', coming '+slot.toLowerCase()+'. Pay on delivery, card or cash.';
+    try{localStorage.removeItem('sahla-basket');}catch(e){}
     formEl.hidden=true; doneEl.hidden=false;
     linesEl.innerHTML=''; totalsEl.hidden=true; emptyEl.hidden=true;
     countEl.textContent='0';
@@ -578,14 +602,17 @@
   });
 
   document.getElementById('again').addEventListener('click',function(){
-    basket={}; doneEl.hidden=true; formEl.reset();
+    basket={}; try{localStorage.removeItem('sahla-basket');}catch(e){}
+    doneEl.hidden=true; formEl.reset();
     [].forEach.call(formEl.querySelectorAll('.field'),function(f){f.classList.remove('invalid');f.querySelector('.err').textContent='';});
     render(); renderBasket();
   });
 
   /* search */
   var q=document.getElementById('q');
-  q.addEventListener('input',function(){query=q.value; render();});
+  var qClear=document.getElementById('q-clear');
+  q.addEventListener('input',function(){query=q.value; qClear.hidden=!q.value; render();});
+  qClear.addEventListener('click',function(){q.value=''; query=''; qClear.hidden=true; q.focus(); render();});
 
   /* drawer */
   var panel=document.getElementById('basket-panel'), home=panel.parentNode;
